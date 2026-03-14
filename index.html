@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:sans-serif;
+background:linear-gradient(120deg,#ff758c,#ff7eb3,#a18cd1);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+/* Floating hearts */
+
+.heart{
+position:absolute;
+color:pink;
+font-size:25px;
+animation:float 10s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(0.5);
+}
+100%{
+transform:translateY(-10vh) scale(1.2);
+}
+}
+
+/* center box */
+
+.box{
+backdrop-filter:blur(10px);
+background:rgba(255,255,255,0.1);
+padding:40px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+input{
+padding:12px;
+border:none;
+border-radius:10px;
+font-size:18px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:10px;
+background:#ff4081;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+.quote{
+font-size:22px;
+margin-top:20px;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+.notification{
+position:fixed;
+bottom:20px;
+background:white;
+color:black;
+padding:15px;
+border-radius:10px;
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="song">
+<source src="song.mp3">
+</audio>
+
+<div class="box">
+
+<h2>Type Your Name 💗</h2>
+
+<input id="name" placeholder="Enter name">
+
+<br><br>
+
+<button onclick="start()">Start</button>
+
+<div id="quote"></div>
+
+</div>
+
+<div class="notification" id="note">
+And sorry its my average programing wish !!  
+Next time nalla pannuven 😭👍🏻
+</div>
+
+<script>
+
+/* start function */
+
+function start(){
+
+document.getElementById("song").play()
+
+document.getElementById("quote").innerHTML=
+`<div class="quote">
+
+🎉 Happy Birthday, Darluuu! 🎉 <br><br>
+
+Wishing you a day filled with love, laughter, and adventure! <br>
+May your year ahead be as epic as you are 😄. <br><br>
+
+Here's to new memories, new achievements, and more crazy moments with ends like friends 🍻. <br><br>
+
+Cheers to you, dont feel about fr silly things.. <br>
+
+Njoyy ur day god bless uh ❤️ <br><br>
+
+<button onclick="thanks()">Thank You</button>
+
+</div>`
+
+}
+
+/* thanks */
+
+function thanks(){
+
+document.getElementById("note").style.display="block"
+
+setTimeout(()=>{
+game()
+},2000)
+
+}
+
+/* funny game */
+
+function game(){
+
+document.getElementById("quote").innerHTML=
+`😂 Ipo aatchum uncle aaitanu othukuriya??<br><br>
+
+<button onclick="alert('Treat venum 😄')">Yes</button>
+
+<button id="no">No</button>`
+
+let no=document.getElementById("no")
+
+no.onmouseover=function(){
+
+no.style.position="absolute"
+
+no.style.left=Math.random()*500+"px"
+
+no.style.top=Math.random()*500+"px"
+
+}
+
+}
+
+/* create hearts */
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div")
+
+heart.className="heart"
+
+heart.innerHTML="💗"
+
+heart.style.left=Math.random()*100+"vw"
+
+heart.style.animationDuration=5+Math.random()*10+"s"
+
+document.body.appendChild(heart)
+
+}
+
+</script>
+
+</body>
+</html>
